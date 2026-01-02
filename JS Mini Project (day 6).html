@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Project (Day 6)</title>
+    <link rel="Sytlesheet" href="Style.css">
+    <style>
+        /*1*/
+ .box {
+            width: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f3f3f3;
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+/*2*/
+ .box {
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f3f3f3;
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #inventory {
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+        }
+/*3*/
+.box {
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f3f3f3;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #borrowedBooks {
+            margin-top: 15px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+/*4*/
+ .box {
+            width: 450px;
+            background: #f3f3f3;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #output {
+            margin-top: 20px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+/*5*/
+ .container {
+            width: 420px;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        #inventoryList {
+            background: white;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+/*6*/
+.box {
+            width: 450px;
+            background: #f3f3f3;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        #output {
+            margin-top: 15px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>    
+</head>
+<body>
+<h1>Mini Project 1 :  Movie Booking System </h1>
+    <div class="box">
+        <h2>Movie Ticket Booking</h2>
+
+        <!-- User Input -->
+        <input type="text" id="movieInput" placeholder="Enter movie name">
+
+        <!-- Button -->
+        <button onclick="bookTicket()">Book Ticket</button>
+
+        <!-- Result -->
+        <p id="result"></p>
+    </div>
+
+    <script>
+        // 1. Movie List Storage
+        const movies = ["Avatar", "Inception", "Interstellar", "KGF", "Jawan"];
+
+        // 2. Function to Book Ticket
+        function bookTicket() {
+            let userMovie = document.getElementById("movieInput").value.trim();
+
+            // 3. Check Availability
+            if (movies.includes(userMovie)) {
+                document.getElementById("result").innerHTML = "🎟️ Ticket booked!";
+            } else {
+                document.getElementById("result").innerHTML = "❌ Movie not available.";
+            }
+        }
+    </script><hr>
+    
+<h1>Mini Project 2:  Product Inventory System </h1> 
+      <div class="box">
+        <h2>Inventory Management System</h2>
+
+        <!-- Add Product Inputs -->
+        <input type="text" id="productName" placeholder="Enter product name">
+        <input type="number" id="productQty" placeholder="Enter quantity">
+        <button onclick="addProduct()">Add Product</button>
+
+        <!-- Remove Product Input -->
+        <input type="text" id="removeName" placeholder="Enter product name to remove">
+        <button onclick="removeProduct()">Remove Product</button>
+
+        <!-- Inventory Display -->
+        <div id="inventory"></div>
+    </div>
+
+    <script>
+        // 1. Inventory Storage
+        let Inventory = [
+            { name: "Laptop", quantity: 10 },
+            { name: "Mouse", quantity: 30 },
+            { name: "Keyboard", quantity: 15 }
+        ];
+
+        // Display Inventory Initially
+        displayInventory();
+
+        // 2. Add Product Function
+        function addProduct() {
+            let name = document.getElementById("productName").value.trim();
+            let qty = parseInt(document.getElementById("productQty").value);
+
+            if (name === "" || isNaN(qty) || qty <= 0) {
+                alert("Enter valid product name and quantity.");
+                return;
+            }
+
+            inventory.push({ name: name, quantity: qty });
+            displayInventory();
+
+            document.getElementById("productName").value = "";
+            document.getElementById("productQty").value = "";
+        }
+
+        // 3. Remove Product Function
+        function removeProduct() {
+            let removeName = document.getElementById("removeName").value.trim();
+
+            // Filter out the product
+            inventory = inventory.filter(item => item.name.toLowerCase() !== removeName.toLowerCase());
+
+            displayInventory();
+            document.getElementById("removeName").value = "";
+        }
+
+        // 4. Display Inventory Function
+        function displayInventory() {
+            let output = "<h3>Current Inventory</h3>";
+
+            if (inventory.length === 0) {
+                output += "<p>No products available.</p>";
+            } else {
+                inventory.forEach(item => {
+                    output += <p>📦 ${item.name} — ${item.quantity}</p>;
+                });
+            }
+
+            document.getElementById("Inventory").innerHTML = output;
+        }
+    </script><hr>
+
+<h1>Mini Project 3: Library Book Tracker</h1>
+       <div class="box">
+        <h2>Library Book System</h2>
+
+        <!-- Borrow Book -->
+        <input type="text" id="borrowBook" placeholder="Enter book title to borrow">
+        <button onclick="borrowBook()">Borrow Book</button>
+
+        <!-- Return Book -->
+        <input type="text" id="returnBook" placeholder="Enter book title to return">
+        <button onclick="returnBook()">Return Book</button>
+
+        <!-- Borrowed Books List -->
+        <div id="borrowedBooks"></div>
+    </div>
+
+    <script>
+        // 1. Store book info in an array of objects
+        let books = [
+            { title: "Harry Potter", author: "J.K. Rowling", isBorrowed: false },
+            { title: "The Alchemist", author: "Paulo Coelho", isBorrowed: false },
+            { title: "1984", author: "George Orwell", isBorrowed: false },
+            { title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", isBorrowed: false }
+        ];
+
+        // Display borrowed books initially
+        showBorrowedBooks();
+
+        // 2. Borrow Book
+        function borrowBook() {
+            let title = document.getElementById("borrowBook").value.trim();
+            let book = books.find(b => b.title.toLowerCase() === title.toLowerCase());
+
+            if (book) {
+                if (book.isBorrowed) {
+                    alert("This book is already borrowed!");
+                } else {
+                    book.isBorrowed = true;
+                    alert("Book borrowed successfully!");
+                }
+            } else {
+                alert("Book not found!");
+            }
+
+            showBorrowedBooks();
+            document.getElementById("borrowBook").value = "";
+        }
+
+        // 3. Return Book
+        function returnBook() {
+            let title = document.getElementById("returnBook").value.trim();
+            let book = books.find(b => b.title.toLowerCase() === title.toLowerCase());
+
+            if (book) {
+                if (!book.isBorrowed) {
+                    alert("This book is not borrowed!");
+                } else {
+                    book.isBorrowed = false;
+                    alert("Book returned successfully!");
+                }
+            } else {
+                alert("Book not found!");
+            }
+
+            showBorrowedBooks();
+            document.getElementById("returnBook").value = "";
+        }
+
+        // 4. Show Borrowed Books List
+        function showBorrowedBooks() {
+            let borrowed = books.filter(b => b.isBorrowed);
+
+            let output = "<h3>Borrowed Books</h3>";
+
+            if (borrowed.length === 0) {
+                output += "<p>No books are currently borrowed.</p>";
+            } else {
+                borrowed.forEach(book => {
+                    output += <p>📚 <strong>${book.title}</strong> by ${book.author}</p>;
+                });
+            }
+
+            document.getElementById("borrowedBooks").innerHTML = output;
+        }
+    </script><hr>
+
+<h1>Mini Project 4: Employee Management System</h1>
+    <div class="box">
+        <h2>Employee Management System</h2>
+
+        <!-- Add Employee -->
+        <input type="text" id="empName" placeholder="Employee Name">
+        <input type="text" id="empRole" placeholder="Employee Role">
+        <input type="number" id="empSalary" placeholder="Employee Salary">
+        <button onclick="addEmployee()">Add Employee</button>
+
+        <!-- Remove Employee -->
+        <input type="text" id="removeName" placeholder="Enter employee name to remove">
+        <button onclick="removeEmployee()">Remove Employee</button>
+
+        <!-- Display Output -->
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // 1. Store employees as objects//
+        let employees = [
+            { name: "John", role: "Developer", salary: 40000 },
+            { name: "Emma", role: "Designer", salary: 35000 },
+            { name: "Michael", role: "Manager", salary: 50000 }
+        ];
+
+        displayOutput();
+
+        // 2. Add a new employee //
+        function addEmployee() {
+            let name = document.getElementById("empName").value.trim();
+            let role = document.getElementById("empRole").value.trim();
+            let salary = parseFloat(document.getElementById("empSalary").value);
+
+            if (name === "" || role === "" || isNaN(salary) || salary <= 0) {
+                alert("Enter valid employee details.");
+                return;
+            }
+
+            employees.push({ name, role, salary });
+            alert("Employee added!");
+
+            displayOutput();
+
+            document.getElementById("empName").value = "";
+            document.getElementById("empRole").value = "";
+            document.getElementById("empSalary").value = "";
+        }
+
+        // 3. Remove an employee by name
+        function removeEmployee() {
+            let removeName = document.getElementById("removeName").value.trim().toLowerCase();
+
+            employees = employees.filter(emp => emp.name.toLowerCase() !== removeName);
+
+            alert("Employee removed (if existed).");
+            displayOutput();
+
+            document.getElementById("removeName").value = "";
+        }
+
+        // 4. Calculate average salary
+        function calculateAverageSalary() {
+            let total = employees.reduce((sum, emp) => sum + emp.salary, 0);
+            return (total / employees.length).toFixed(2);
+        }
+
+        // 5. List roles (no duplicates)
+        function getUniqueRoles() {
+            let roles = employees.map(emp => emp.role);
+            return [...new Set(roles)]; // remove duplicates
+        }
+
+        // Display Output
+        function displayOutput() {
+            let output = "<h3>Employee List</h3>";
+
+            if (employees.length === 0) {
+                output += "<p>No employees available.</p>";
+            } else {
+                employees.forEach(emp => {
+                    output += `<p>👤 ${emp.name} — ${emp.role} — ₹${emp.salary}</p>`;
+                });
+            }
+
+            output += `<hr><p><strong>Average Salary:</strong> ₹${calculateAverageSalary()}</p>`;
+            output += `<p><strong>Company Roles:</strong> ${getUniqueRoles().join(", ")}</p>`;
+
+            document.getElementById("output").innerHTML = output;
+        }
+    </script><hr>
+    
+<h1>Mini Project 5: Product Inventory System </h1>
+    <div class="container">
+    <h2>Product Inventory System</h2>
+
+    <!-- Add Product -->
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="number" id="productQty" placeholder="Quantity">
+    <button onclick="addProduct()">Add Product</button>
+
+    <!-- Remove Product -->
+    <input type="text" id="removeProductName" placeholder="Product Name to Remove">
+    <button onclick="removeProduct()">Remove Product</button>
+
+    <!-- Inventory Display -->
+    <div id="inventoryList"></div>
+</div>
+
+<script>
+    // Initial Inventory
+    let inventory = [
+        { name: "Laptop", quantity: 10 },
+        { name: "Mouse", quantity: 25 },
+        { name: "Keyboard", quantity: 15 }
+    ];
+
+    // Display inventory on load
+    displayInventory();
+
+    // Add Product Function
+    function addProduct() {
+        let name = document.getElementById("productName").value.trim();
+        let qty = parseInt(document.getElementById("productQty").value);
+
+        if (name === "" || isNaN(qty) || qty <= 0) {
+            alert("Enter valid product name and quantity!");
+            return;
+        }
+
+        inventory.push({ name: name, quantity: qty });
+
+        alert("Product added!");
+        displayInventory();
+
+        document.getElementById("productName").value = "";
+        document.getElementById("productQty").value = "";
+    }
+
+    // Remove Product Function
+    function removeProduct() {
+        let removeName = document.getElementById("removeProductName").value.trim().toLowerCase();
+
+        inventory = inventory.filter(item => item.name.toLowerCase() !== removeName);
+
+        alert("Product removed (if existed).");
+        displayInventory();
+
+        document.getElementById("removeProductName").value = "";
+    }
+
+    // Display Inventory
+    function displayInventory() {
+        let output = "<h3>Current Inventory</h3>";
+
+        if (inventory.length === 0) {
+            output += "<p>No products available.</p>";
+        } else {
+            inventory.forEach(item => {
+                output += `<p>📦 ${item.name} — ${item.quantity}</p>`;
+            });
+        }
+
+        document.getElementById("inventoryList").innerHTML = output;
+    }
+</script><hr>
+
+<h1>Mini Project 6: Student Record Management System </h1>
+    <div class="box">
+    <h2>Student Details & Average Marks</h2>
+
+    <div id="output1"></div>
+</div>
+
+<script>
+    // 1. Student Data Storage (Array of Objects)
+    const students = [
+        { name: "Arun", age: 16, marks: 78 },
+        { name: "Priya", age: 17, marks: 85 },
+        { name: "Vikram", age: 16, marks: 92 },
+        { name: "Divya", age: 17, marks: 88 }
+    ];
+
+    // 2. Looping Through Students
+    let output = "<h3>Student List</h3>";
+    let totalMarks = 0;
+
+    for (let i = 0; i < students.length; i++) {
+        output += `<p>👨‍🎓 ${students[i].name} — Age: ${students[i].age} — Marks: ${students[i].marks}</p>`;
+        totalMarks += students[i].marks;
+    }
+
+    // 3. Calculate Average Marks
+    let average = (totalMarks / students.length).toFixed(2);
+
+    // 4. Display Output
+    output += `<hr><p><strong>Class Average Marks: ${average}</strong></p>`;
+
+    document.getElementById("output1").innerHTML = output;
+</script>
+
+
+</body>
+</html>
